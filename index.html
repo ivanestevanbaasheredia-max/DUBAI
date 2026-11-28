@@ -344,9 +344,11 @@ h1 {
   <a class="boton-parque" href="Lugares%20a%20visitar_Dubai.html">Ver más</a>
 </div>
 
+
 <script>
   // 1. Mantener fijo el zoom del mapa si el usuario hace clic
   const cajaMapas = document.getElementById('cajaMapas');
+
   cajaMapas.addEventListener('click', function() {
     this.classList.toggle('activo');
   });
@@ -354,11 +356,13 @@ h1 {
   // 2. Transición de onda expansiva al hacer clic en "Ver más"
   document.querySelector('.boton-parque').addEventListener('click', function(evento) {
     evento.preventDefault();
+
     const destino = this.href;
     const x = evento.clientX;
     const y = evento.clientY;
 
     const capa = document.createElement('div');
+    capa.id = 'transicion-negra';
     capa.style.position = 'fixed';
     capa.style.inset = '0';
     capa.style.backgroundColor = '#0b0b0b';
@@ -376,7 +380,23 @@ h1 {
       window.location.href = destino;
     }, 600);
   });
+
+  // 3. SOLUCIÓN: limpiar la pantalla al regresar con el navegador
+  window.addEventListener('pageshow', function(event) {
+    const capa = document.getElementById('transicion-negra');
+
+    if (capa) {
+      capa.remove();
+    }
+
+    // Si Chrome restaura la página desde su memoria
+    if (event.persisted) {
+      document.body.style.opacity = '1';
+      document.body.style.transform = 'none';
+    }
+  });
 </script>
+
 
 </body>
 </html>
