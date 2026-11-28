@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>DUBÁI - INFORMACIÓN GENERAL</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  background-color: #121212;
+  color: #ffffff;
+  animation: entrarSuave 0.7s ease-out forwards;
+}
+
+@keyframes entrarSuave {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Encabezado principal */
+.header-dubai {
+  padding: 50px 20px 10px;
+}
+
+.header-dubai span {
+  font-size: 13px;
+  letter-spacing: 5px;
+  color: #0078ff;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: 48px;
+  letter-spacing: 6px;
+  margin: 10px 0 0;
+}
+
+/* Contenedor principal tipo artículo editorial */
+.grid-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  max-width: 780px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* Tarjetas uniformes */
+.tarjeta {
+  background: #1c1c1c;
+  border: 1px solid #2c2c2c;
+  border-radius: 14px;
+  padding: 35px;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+  border-color: #0078ff;
+}
+
+.tarjeta h2 {
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #00c8ff;
+  margin-top: 0;
+  margin-bottom: 18px;
+  border-bottom: 1px solid #2c2c2c;
+  padding-bottom: 10px;
+}
+
+/* Subtítulos estilo editorial en mayúsculas */
+.tarjeta h3 {
+  font-size: 19px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  margin: 22px 0 10px;
+}
+
+.tarjeta h3:first-of-type {
+  margin-top: 5px;
+}
+
+.tarjeta p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #d4d4d4;
+  margin: 0 0 14px;
+}
+
+.tarjeta ul {
+  margin: 8px 0 16px;
+  padding-left: 20px;
+  color: #d4d4d4;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.tarjeta li {
+  margin-bottom: 8px;
+}
+
+/* Banner de Dato Clave */
+.banner-dato {
+  display: flex;
+  align-items: stretch;
+  background: #242424;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 18px;
+  margin-bottom: 10px;
+  border: 1px solid #333333;
+}
+
+.banner-etiqueta {
+  background: #0078ff;
+  color: #ffffff;
+  font-weight: bold;
+  font-size: 12px;
+  letter-spacing: 1px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.banner-texto {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #e0e0e0;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+}
+
+/* --- ANIMACIÓN DE ZOOM DESDE EL ESPACIO --- */
+.aviso-mapa {
+  font-size: 13px;
+  color: #00c8ff;
+  margin-top: 22px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
+.contenedor-mapas {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #0078ff;
+  box-shadow: 0 0 20px rgba(0, 120, 255, 0.35);
+  cursor: pointer;
+  background-color: #0a0a0a;
+}
+
+.mapa-mundo {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+  transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.6s ease;
+  animation: flotarSuave 4s ease-in-out infinite;
+}
+
+.mapa-detalle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+  transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.6s ease;
+}
+
+.contenedor-mapas:hover .mapa-mundo,
+.contenedor-mapas.activo .mapa-mundo {
+  animation: none;
+  opacity: 0;
+  transform: scale(1.8);
+}
+
+.contenedor-mapas:hover .mapa-detalle,
+.contenedor-mapas.activo .mapa-detalle {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes flotarSuave {
+  0%, 100% { transform: scale(1) translateY(0px); }
+  50% { transform: scale(1.03) translateY(-4px); }
+}
+/* --- FIN ANIMACIÓN MAPAS --- */
+
+/* Sección inferior */
+.seccion-visitar {
+  margin: 40px 20px 70px;
+}
+
+.titulo {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+/* BOTÓN ANIMADO */
+.boton-parque {
+  display: inline-block;
+  padding: 14px 36px;
+  background: linear-gradient(135deg, #0078ff, #00c8ff);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 120, 255, 0.4);
+}
+
+.boton-parque:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 22px rgba(0, 200, 255, 0.6);
+}
+</style>
+</head>
+<body>
+
+<div class="header-dubai">
+  <span>Emiratos Árabes Unidos</span>
+  <h1>DUBÁI</h1>
+</div>
+
+<div class="grid-info">
+
+  <!-- 1. GOBERNANZA -->
+  <div class="tarjeta">
+    <h2>GOBERNANZA</h2>
+    <p><strong>La gobernanza en Dubái es la forma en que el gobierno organiza, administra y supervisa los recursos y servicios de la ciudad para garantizar su desarrollo y bienestar.
+    <p><strong></strong>Se basa en cinco elementos principales: transparencia, participación, eficiencia, legalidad y rendición de cuentas.
+     Algunos ejemplos de su aplicación son:</p>
+      <ul>
+      <li><strong>Gobierno sin papel:</strong> digitalización de tramites y servicios publicos.</li>
+      <li><strong>Transporte público:</strong> Administración del metro y autobuses mediante la RTA.</li>
+      <li><strong>Estaciones inteligentes de policía:</strong> Atención ciudadana disponible las 24 horas.</li>
+      <li><strong>Consejo ejecutivo :</strong> Coordinación y supervisión de políticas y proyectos.</li>
+      <li><strong>Energias renovables:</strong> Desarrollo de parques solares para promover la sostenibilidad.</li>
+    </ul>
+  </div>
+
+  <!-- 2. TRANSPORTE -->
+  <div class="tarjeta">
+    <h2>Transporte</h2>
+    <p><strong>El transporte público en Dubái se encuentra perfectamente preparado para recibir a los turistas</strong> y propiciarles una movilidad tranquila, económica y confortable.</p>
+    <p>Dentro de esta categoría se incluyen taxis, metro, trenes y autobuses, todos regulados por la entidad pública de transporte de Dubái llamada <strong>Road and Transport Authority (RTA)</strong>.</p>
+    <div class="banner-dato">
+      <div class="banner-etiqueta">DATO CLAVE</div>
+      <div class="banner-texto">El Metro de Dubái es uno de los sistemas ferroviarios totalmente automatizados (sin conductor) más extensos del mundo.</div>
+    </div>
+  </div>
+
+  <!-- 3. CAPITAL HUMANO -->
+  <div class="tarjeta">
+    <h2>Capital humano</h2>
+    <p><strong>El capital humano en Dubái se caracteriza por la diversidad cultural</strong>, la preparación profesional, la innovación tecnológica y la capacitación constante de sus trabajadores. Es uno de los mercados laborales más internacionales del mundo, ya que recibe empleados de más de 200 países.</p>
+    <ul>
+      <li><strong>Diversidad cultural:</strong> trabajan personas de diferentes nacionalidades, idiomas y culturas.</li>
+      <li><strong>Capacitación constante:</strong> las empresas promueven cursos y programas para mejorar las habilidades de sus empleados.</li>
+      <li><strong>Preparación profesional:</strong> alta demanda de especialistas en tecnología, turismo, construcción, finanzas y hotelería.</li>
+      <li><strong>Innovación:</strong> uso de herramientas digitales y tecnologías para mejorar la productividad.</li>
+      <li><strong>Atención al cliente:</strong> en hoteles, restaurantes y empresas turísticas se busca ofrecer servicios de alta calidad.</li>
+    </ul>
+  </div>
+
+  <!-- 4. MEDIO AMBIENTE -->
+  <div class="tarjeta">
+    <h2>Medio ambiente</h2>
+    <p><strong>Dubái se caracteriza por tener un clima desértico cálido</strong>, temperaturas muy elevadas y pocas precipitaciones durante el año. Se encuentra en una región donde predominan los desiertos, las dunas de arena y las zonas costeras del golfo Pérsico.</p>
+    <ul>
+      <li><strong>Clima:</strong> en verano las temperaturas superan los 40 °C, mientras que en invierno son agradables (15 a 25 °C) con lluvias escasas.</li>
+      <li><strong>Flora y vegetación:</strong> limitada por la falta de agua; destacan palmeras datileras, arbustos resistentes y jardines con riego especializado.</li>
+      <li><strong>Fauna:</strong> habitan camellos, zorros del desierto, gacelas, lagartos, aves y especies marinas como peces y tortugas.</li>
+      <li><strong>Recursos naturales:</strong> cuenta con petróleo, minerales y plantas desalinizadoras para convertir el agua de mar en agua potable.</li>
+    </ul>
+
+    <h3>RETOS Y PROYECTOS SOSTENIBLES</h3>
+    <p><strong>Frente a problemas como la escasez de agua, las altas temperaturas y el crecimiento urbano</strong>, Dubái impulsa proyectos de sostenibilidad:</p>
+    <ul>
+      <li>Uso de paneles solares para generar energía limpia.</li>
+      <li>Construcción de parques, áreas verdes y protección de reservas naturales.</li>
+      <li>Programas de reciclaje, turismo sostenible y tecnologías de ahorro de agua y energía.</li>
+    </ul>
+  </div>
+
+  <!-- 5. UBICACIÓN -->
+  <div class="tarjeta">
+    <h2>Ubicación</h2>
+    <p><strong>La capital de los Emiratos Árabes Unidos es Abu Dabi</strong>, que también es el nombre de uno de los siete emiratos que conforman el país en Medio Oriente (Asia).</p>
+    <p><strong>Dubái es la capital del emirato que lleva su nombre</strong>, ubicada en la costa del golfo Pérsico. Es la ciudad más poblada del país y su principal centro económico, financiero y turístico, por lo que la mayoría de los viajeros llegan a través del Aeropuerto Internacional de Dubái (DXB).</p>
+
+    <h3>DÓNDE QUEDA DUBÁI RESPECTO DE MÉXICO: DISTANCIA Y DIFERENCIA HORARIA</h3>
+    <p><strong>Para quienes se preguntan dónde queda Dubái desde México, la distancia supera los 14,300 kilómetros.</strong> La ruta aérea habitual incluye vuelos desde la Ciudad de México con escala en Europa o Estados Unidos hacia el Aeropuerto Internacional de Dubái (DXB).</p>
+
+    <div class="banner-dato">
+      <div class="banner-etiqueta">DATO CLAVE</div>
+
+      <div style="padding: 12px 16px; font-size: 14px; color: #e0e0e0; line-height: 1.5; display: flex; align-items: center;">
+        Dubái lleva 10 horas de ventaja respecto al horario del centro de México (cuando en México son las 12:00 p. m., en Dubái ya son las 10:00 p. m.).
+      </div>
+    </div>
+
+    <div class="aviso-mapa">✨ Pasa el mouse o haz clic en el planeta para acercarte a Dubái</div>
+    <div class="contenedor-mapas" id="cajaMapas">
+      <img class="mapa-mundo" alt="Mapa del Mundo" src="imagenes/mapa.png">
+      <img class="mapa-detalle" alt="Ubicación detallada de Dubái" src="imagenes/dubai_dubai.jpg">
+    </div>
+  </div>
+
+</div>
+
+<div class="seccion-visitar">
+  <div class="titulo">Lugares para visitar</div>
+  <a class="boton-parque" href="Lugares%20a%20visitar_Dubai.html">Ver más</a>
+</div>
+
+<script>
+  // 1. Mantener fijo el zoom del mapa si el usuario hace clic
+  const cajaMapas = document.getElementById('cajaMapas');
+  cajaMapas.addEventListener('click', function() {
+    this.classList.toggle('activo');
+  });
+
+  // 2. Transición de onda expansiva al hacer clic en "Ver más"
+  document.querySelector('.boton-parque').addEventListener('click', function(evento) {
+    evento.preventDefault();
+    const destino = this.href;
+    const x = evento.clientX;
+    const y = evento.clientY;
+
+    const capa = document.createElement('div');
+    capa.style.position = 'fixed';
+    capa.style.inset = '0';
+    capa.style.backgroundColor = '#0b0b0b';
+    capa.style.zIndex = '9999';
+    capa.style.clipPath = `circle(0% at ${x}px ${y}px)`;
+    capa.style.transition = 'clip-path 0.6s cubic-bezier(0.77, 0, 0.175, 1)';
+
+    document.body.appendChild(capa);
+
+    requestAnimationFrame(() => {
+      capa.style.clipPath = `circle(150% at ${x}px ${y}px)`;
+    });
+
+    setTimeout(() => {
+      window.location.href = destino;
+    }, 600);
+  });
+</script>
+
+</body>
+</html>
