@@ -1,8 +1,10 @@
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <title>ATRACTIVOS TURÍSTICOS GRATUITOS</title>
+
 <style>
 body {
   font-family: Arial, sans-serif;
@@ -116,114 +118,221 @@ h1 {
 }
 </style>
 </head>
+
 <body>
 
-<!-- --- PANTALLA DE CARGA (PRELOADER) --- -->
+<!-- PANTALLA DE CARGA -->
 <div id="preloader">
-  <svg class="asterisco" viewbox="0 0 100 100">
-    <!-- Contorno de asterisco de 8 puntas -->
-    <polygon class="trazo" points="47,10 53,10 53,43 76,20 80,24 57,47 90,47 90,53 57,53 80,76 76,80 53,57 53,90 47,90 47,57 24,80 20,76 43,53 10,53 10,47 43,47 20,24 24,20 47,43"></polygon>
+  <svg class="asterisco" viewBox="0 0 100 100">
+    <polygon class="trazo"
+      points="47,10 53,10 53,43 76,20 80,24 57,47 90,47 90,53 57,53 80,76 76,80 53,57 53,90 47,90 47,57 24,80 20,76 43,53 10,53 10,47 43,47 20,24 24,20 47,43">
+    </polygon>
   </svg>
+
   <div id="porcentaje">0%</div>
 </div>
-<!-- --- FIN PANTALLA DE CARGA --- -->
 
 <h1>Descubre Dubai<br></h1>
 
 <!-- PRIMERA FILA -->
 <div class="grid">
+
   <div class="columna">
     <div class="titulo">Dubai Miracle Garden<br></div>
-    <img style="width: 306px; height: 383px;" alt="Miracle Garden" src="imagenes/Miracle%20garden.jpg"><br>
-    &nbsp;<a class="info-btn" href="Dubai%20Miracle%20Garden.html">Ver más</a>
+    <img style="width: 306px; height: 383px;"
+         alt="Miracle Garden"
+         src="imagenes/Miracle%20garden.jpg"><br>
+    &nbsp;
+    <a class="info-btn" href="Dubai%20Miracle%20Garden.html">Ver más</a>
   </div>
 
   <div class="columna">
-    <div class="titulo">Dubai Aquarium &amp; Underwater Zoo<br>
-      <img style="width: 342px; height: 233px;" alt="Dubai Aquarium &amp; Underwater Zoo" src="imagenes/Dubai%20Aquarium%20&amp;%20Underwater%20Zoo.jpg"><br>
+    <div class="titulo">
+      Dubai Aquarium &amp; Underwater Zoo<br>
+      <img style="width: 342px; height: 233px;"
+           alt="Dubai Aquarium &amp; Underwater Zoo"
+           src="imagenes/Dubai%20Aquarium%20&amp;%20Underwater%20Zoo.jpg"><br>
     </div>
-    &nbsp;<a class="info-btn" href="Dubai%20Aquarium%20&amp;%20Underwater%20Zoo.html">Ver más</a>
+    &nbsp;
+    <a class="info-btn" href="Dubai%20Aquarium%20&amp;%20Underwater%20Zoo.html">Ver más</a>
   </div>
 
   <div class="columna">
     <div class="titulo">Burj Khalifa<br></div>
-    &nbsp;&nbsp;<img style="width: 317px; height: 393px;" alt="Burl khalifa" src="imagenes/Burj%20khalifa%201.jpg">
+    &nbsp;&nbsp;
+    <img style="width: 317px; height: 393px;"
+         alt="Burl khalifa"
+         src="imagenes/Burj%20khalifa%201.jpg">
     <a class="info-btn" href="Burj%20Khalifa.html">Ver más</a>
   </div>
+
 </div>
-<!-- SEGUNDA FILA -->
 
-<!-- --- LÓGICA JAVASCRIPT --- -->
+<!-- JAVASCRIPT -->
 <script>
-  // 1. Lógica de la pantalla de carga inicial
-  let progreso = 0;
-  const textoPorcentaje = document.getElementById('porcentaje');
-  const trazo = document.querySelector('.trazo');
-  const preloader = document.getElementById('preloader');
-  const longitudTotal = 450;
 
-  const intervalo = setInterval(() => {
-    progreso++;
-    textoPorcentaje.textContent = `${progreso}%`;
+// 1. PRELOADER
+let progreso = 0;
 
-    const avance = longitudTotal - (longitudTotal * progreso / 100);
-    trazo.style.strokeDashoffset = avance;
+const textoPorcentaje = document.getElementById('porcentaje');
+const trazo = document.querySelector('.trazo');
+const preloader = document.getElementById('preloader');
 
-    if (progreso >= 100) {
-      clearInterval(intervalo);
-      setTimeout(() => {
-        preloader.style.opacity = '0';
-        setTimeout(() => preloader.remove(), 500);
-      }, 150);
-    }
-  }, 10);
+const longitudTotal = 450;
 
-  // 2. Transición de impacto (Onda expansiva + Título del destino)
-  document.querySelectorAll('.info-btn').forEach(boton => {
-    boton.addEventListener('click', function(evento) {
-      evento.preventDefault();
-      const destino = this.href;
-      const nombreLugar = this.closest('.columna').querySelector('.titulo').innerText.trim();
+const intervalo = setInterval(() => {
 
-      const x = evento.clientX;
-      const y = evento.clientY;
+  progreso++;
 
-      const capa = document.createElement('div');
-      capa.style.position = 'fixed';
-      capa.style.inset = '0';
-      capa.style.backgroundColor = '#0b0b0b';
-      capa.style.zIndex = '9999';
-      capa.style.display = 'flex';
-      capa.style.flexDirection = 'column';
-      capa.style.alignItems = 'center';
-      capa.style.justifyContent = 'center';
-      capa.style.color = '#ffffff';
-      capa.style.fontFamily = 'Arial, sans-serif';
-      capa.style.clipPath = `circle(0% at ${x}px ${y}px)`;
-      capa.style.transition = 'clip-path 0.65s cubic-bezier(0.77, 0, 0.175, 1)';
+  textoPorcentaje.textContent = `${progreso}%`;
 
-      capa.innerHTML = `
-        <div style="font-size: 14px; letter-spacing: 4px; color: #0078ff; text-transform: uppercase; margin-bottom: 10px; opacity: 0; transform: translateY(15px); transition: all 0.4s ease 0.25s;" id="subTransicion">EXPLORANDO</div>
-        <div style="font-size: 36px; font-weight: bold; letter-spacing: 2px; text-align: center; padding: 0 20px; opacity: 0; transform: translateY(15px); transition: all 0.4s ease 0.35s;" id="titTransicion">${nombreLugar}</div>
-      `;
+  const avance = longitudTotal - (longitudTotal * progreso / 100);
 
-      document.body.appendChild(capa);
+  trazo.style.strokeDashoffset = avance;
 
-      requestAnimationFrame(() => {
-        capa.style.clipPath = `circle(150% at ${x}px ${y}px)`;
-        setTimeout(() => {
-          document.getElementById('subTransicion').style.opacity = '1';
-          document.getElementById('subTransicion').style.transform = 'translateY(0)';
-          document.getElementById('titTransicion').style.opacity = '1';
-          document.getElementById('titTransicion').style.transform = 'translateY(0)';
-        }, 50);
-      });
+  if (progreso >= 100) {
+
+    clearInterval(intervalo);
+
+    setTimeout(() => {
+
+      preloader.style.opacity = '0';
 
       setTimeout(() => {
-        window.location.href = destino;
-      }, 1100);
+        if (preloader.parentNode) {
+          preloader.remove();
+        }
+      }, 500);
+
+    }, 150);
+  }
+
+}, 10);
+
+
+// 2. TRANSICIÓN DE IMPACTO
+document.querySelectorAll('.info-btn').forEach(boton => {
+
+  boton.addEventListener('click', function(evento) {
+
+    evento.preventDefault();
+
+    const destino = this.href;
+
+    const nombreLugar = this.closest('.columna')
+      .querySelector('.titulo').innerText.trim();
+
+    const x = evento.clientX;
+    const y = evento.clientY;
+
+    const capa = document.createElement('div');
+
+    capa.id = 'transicion-negra';
+
+    capa.style.position = 'fixed';
+    capa.style.inset = '0';
+    capa.style.backgroundColor = '#0b0b0b';
+    capa.style.zIndex = '9999';
+
+    capa.style.display = 'flex';
+    capa.style.flexDirection = 'column';
+    capa.style.alignItems = 'center';
+    capa.style.justifyContent = 'center';
+
+    capa.style.color = '#ffffff';
+    capa.style.fontFamily = 'Arial, sans-serif';
+
+    capa.style.clipPath = `circle(0% at ${x}px ${y}px)`;
+
+    capa.style.transition =
+      'clip-path 0.65s cubic-bezier(0.77, 0, 0.175, 1)';
+
+    capa.innerHTML = `
+      <div id="subTransicion"
+        style="
+        font-size: 14px;
+        letter-spacing: 4px;
+        color: #0078ff;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+        opacity: 0;
+        transform: translateY(15px);
+        transition: all 0.4s ease 0.25s;">
+        EXPLORANDO
+      </div>
+
+      <div id="titTransicion"
+        style="
+        font-size: 36px;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-align: center;
+        padding: 0 20px;
+        opacity: 0;
+        transform: translateY(15px);
+        transition: all 0.4s ease 0.35s;">
+        ${nombreLugar}
+      </div>
+    `;
+
+    document.body.appendChild(capa);
+
+    requestAnimationFrame(() => {
+
+      capa.style.clipPath =
+        `circle(150% at ${x}px ${y}px)`;
+
+      setTimeout(() => {
+
+        const subtitulo = document.getElementById('subTransicion');
+        const titulo = document.getElementById('titTransicion');
+
+        if (subtitulo && titulo) {
+
+          subtitulo.style.opacity = '1';
+          subtitulo.style.transform = 'translateY(0)';
+
+          titulo.style.opacity = '1';
+          titulo.style.transform = 'translateY(0)';
+
+        }
+
+      }, 50);
+
     });
+
+    setTimeout(() => {
+
+      window.location.href = destino;
+
+    }, 1100);
+
   });
+
+});
+
+
+// 3. CORRECCIÓN AL REGRESAR CON LA FLECHA DEL NAVEGADOR
+window.addEventListener('pageshow', function(evento) {
+
+  // Eliminar la capa negra de transición
+  const capas = document.querySelectorAll('#transicion-negra');
+
+  capas.forEach(capa => capa.remove());
+
+  // Eliminar el preloader si todavía existe
+  const pantallaCarga = document.getElementById('preloader');
+
+  if (pantallaCarga) {
+    pantallaCarga.remove();
+  }
+
+  // Restaurar visibilidad de la página
+  document.body.style.opacity = '1';
+  document.body.style.visibility = 'visible';
+
+});
+
 </script>
 
 </body>
