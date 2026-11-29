@@ -1,12 +1,12 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html><head>
-  
-  <meta charset="UTF-8">
-  <title>Dubai Miracle Garden</title>
 
-  
-  
-  <style>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+
+<meta charset="UTF-8">
+<title>Dubai Miracle Garden</title>
+
+<style>
 
 /* Fondo suave tipo postal antigua */
 body {
@@ -58,13 +58,19 @@ body {
     animation: aparecer 0.8s ease-out;
 }
 
-/* Animaci�n */
+/* Animación */
 @keyframes aparecer {
-    from {opacity: 0; transform: scale(0.95);}
-    to {opacity: 1; transform: scale(1);}
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
-/* T�tulos internos */
+/* Títulos internos */
 h2 {
     color: #5a341c;
     text-align: left;
@@ -74,35 +80,147 @@ p {
     font-size: 18px;
 }
 
-  </style>
-</head><body>
-<div class="encabezado">Dubai Miracle Garden<br>
+/* Galería de videos */
+.galeria-videos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Marco decorativo de los videos */
+.video {
+    border: 6px solid #b5835a;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transition: transform .25s ease;
+}
+
+.video:hover {
+    transform: translateY(-5px);
+}
+
+/* Reproductor MP4 */
+.video video {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 700px) {
+    .galeria-videos {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta {
+        width: 85%;
+        padding: 15px;
+    }
+
+    .encabezado {
+        font-size: 28px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+<div class="encabezado">
+    Dubai Miracle Garden
 </div>
 
-<div class="tarjeta"> <img style="width: 575px; height: 383px;" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfsL4JbudGDNS8OlIw8garaizkTrNrgsl6xvy4Em0IEaKZKkU1KoX4BBc&amp;s=10" alt="Dubai Miracle Garden opens, to feature over 150 million flowers">
-<p> Es el jardín de flores naturales más grande del mundo y un
+<!-- CONTENIDO PRINCIPAL -->
+<div class="tarjeta">
+
+<img style="width: 575px; height: 383px;"
+src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfsL4JbudGDNS8OlIw8garaizkTrNrgsl6xvy4Em0IEaKZKkU1KoX4BBc&amp;s=10"
+alt="Dubai Miracle Garden opens, to feature over 150 million flowers">
+
+<p>
+Es el jardín de flores naturales más grande del mundo y un
 contraste llamativo en medio del desierto de Dubái, Emiratos Árabes
 Unidos. Inaugurado en 2013, ocupa unos 72,000 metros cuadrados y reúne
 alrededor de 150 millones de flores dispuestas en esculturas gigantes y
-senderos coloridos. . </p>
+senderos coloridos.
+</p>
+
 <h2>Características:</h2>
-<p> Esculturas icónicas: Destaca una réplica a tamaño real de un Airbus
+
+<p>
+Esculturas icónicas: Destaca una réplica a tamaño real de un Airbus
 A380 de Emirates cubierta de plantas y flores, reconocida con un récord
 Guinness por ser la estructura floral de este tipo más grande del
 mundo. También incluye túneles de corazones, castillos, casas de
-cuento, figuras de animales y personajes temáticos.</p>
-<p>Diseño y riego: Los diseños cambian cada temporada y se mantienen
+cuento, figuras de animales y personajes temáticos.
+</p>
+
+<p>
+Diseño y riego: Los diseños cambian cada temporada y se mantienen
 mediante sistemas de riego por goteo que reutilizan agua. Cuenta con
 zonas de descanso, cafeterías y áreas familiares, además de espacios
-cercanos como el Jardín de las Mariposas.</p>
-<p>Temporada de apertura: No abre todo el año debido al calor extremo
+cercanos como el Jardín de las Mariposas.
+</p>
+
+<p>
+Temporada de apertura: No abre todo el año debido al calor extremo
 del verano en Dubái. Suele operar en los meses más frescos
 (aproximadamente de otoño/noviembre a primavera/abril o mayo) y cierra
-durante el verano para mantenimiento y renovación de exhibiciones<br>
+durante el verano para mantenimiento y renovación de exhibiciones.
 </p>
+
 <h2>Ubicación</h2>
-<p>El Dubai Miracle Garden se encuentra en Al Barsha South Third, dentro de la zona de Arjan (Dubailand), Dubái, Emiratos Árabes Unidos<br>
+
+<p>
+El Dubai Miracle Garden se encuentra en Al Barsha South Third,
+dentro de la zona de Arjan (Dubailand), Dubái, Emiratos Árabes Unidos.
 </p>
+
+<!-- GALERÍA DE VIDEOS -->
+
+<h2>Galería de videos</h2>
+
+<p>
+Conoce la belleza de Dubai Miracle Garden a través de estos tres
+videos, donde podrás observar sus enormes esculturas florales,
+sus coloridos paisajes y sus atractivos turísticos.
+</p>
+
+<div class="galeria-videos">
+
+    <!-- VIDEO 1 -->
+    <div class="video">
+        <video controls>
+            <source src="Videos/Dubai Miracle 1.mp4" type="video/mp4">
+            Tu navegador no admite videos.
+        </video>
+    </div>
+
+    <!-- VIDEO 2 -->
+    <div class="video">
+        <video controls>
+            <source src="Videos/Dubai Miracle 2.mp4" type="video/mp4">
+            Tu navegador no admite videos.
+        </video>
+    </div>
+
+    <!-- VIDEO 3 -->
+    <div class="video">
+        <video controls>
+            <source src="Videos/Dubai Miracle 3.mp4" type="video/mp4">
+            Tu navegador no admite videos.
+        </video>
+    </div>
+
 </div>
 
-</body></html>
+</div>
+
+</body>
+</html>
