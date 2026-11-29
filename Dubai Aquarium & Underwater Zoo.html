@@ -59,7 +59,27 @@ body {
     box-shadow: 0 6px 20px rgba(0,0,0,0.3);
     margin-bottom: 20px;
 }
+/* Diseño de los cuatro videos */
+.contenedor-videos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 20px;
+}
 
+.contenedor-videos video {
+    width: 100%;
+    border-radius: 12px;
+    border: 5px solid #8b5e34;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+}
+
+/* Adaptación para celulares */
+@media (max-width: 600px) {
+    .contenedor-videos {
+        grid-template-columns: 1fr;
+    }
+}
   </style></head><body>
 <div class="encabezado"> Dubai Aquarium &amp; Underwater Zoo<br>
 </div>
@@ -72,6 +92,31 @@ tiburones&nbsp; &nbsp;&nbsp;&nbsp; tigre de arena), además de especies
 en el Underwater Zoo como pingüinos, nutrias, pirañas y cocodrilos
 gigantes Túnel submarino: Un túnel peatonal de 48 metros con vista de
 270 grados que pasa por debajo del tanque.</big>
+<h2>Videos del Dubai Aquarium & Underwater Zoo</h2>
+
+<div class="contenedor-videos">
+
+    <video controls>
+        <source src="Videos/Video 1.mp4" type="video/mp4">
+        Tu navegador no admite videos.
+    </video>
+
+    <video controls>
+        <source src="Videos/Video 2.mp4" type="video/mp4">
+        Tu navegador no admite videos.
+    </video>
+
+    <video controls>
+        <source src="Videos/Video 3.mp4" type="video/mp4">
+        Tu navegador no admite videos.
+    </video>
+
+    <video controls>
+        <source src="Videos/Video 4.mp4" type="video/mp4">
+        Tu navegador no admite videos.
+    </video>
+
+</div>
 <h2>Ubicación</h2><big>El Dubai Aquarium &amp; Underwater Zoo está ubicado dentro de The Dubai Mall (en el Downtown de Dubái)</big><br>
 <p><strong><big></big> <br>
 </strong> </p>
