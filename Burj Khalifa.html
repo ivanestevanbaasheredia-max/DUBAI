@@ -89,6 +89,72 @@ margin: 25px auto;
 border-radius: 5px;
 }
 
+/* Galería de videos */
+.galeria-videos {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.video {
+    width: 100%;
+    border: 6px solid #b5835a;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transition: transform .25s ease;
+}
+
+.video video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    display: block;
+    object-fit: contain;
+    background: black;
+}
+
+/* Marco decorativo de los videos */
+.video {
+    border: 6px solid #b5835a;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    transition: transform .25s ease;
+}
+
+.video:hover {
+    transform: translateY(-5px);
+}
+
+/* Reproductor MP4 */
+.video video {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: black;
+}
+
+/* Adaptación para celulares */
+@media (max-width: 700px) {
+    .galeria-videos {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta {
+        width: 85%;
+        padding: 15px;
+    }
+
+    .encabezado {
+        font-size: 28px;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -124,8 +190,39 @@ Burj Khalifa se encuentra en Downtown Dubai (Dubái, Emiratos Árabes
 Unidos), justo al lado del centro comercial Dubai Mall y frente a la
 Fuente de Dubái.<br>
 <br>
+
 <img style="width: 392px; height: 510px;" alt="burj khalifa"
 src="imagenes/Burj%20Khalifa1.jpg"><br>
+<!-- GALERÍA DE VIDEOS -->
+
+<h2>Galería de videos</h2>
+
+<div class="galeria-videos">
+
+    <!-- VIDEO 1 -->
+    <div class="video">
+        <video controls>
+            <source src="Videos/Burj Khalifa 1.mp4" type="video/mp4">
+            Tu navegador no admite videos.
+        </video>
+    </div>
+
+    <!-- VIDEO 2 -->
+    <div class="video">
+        <video controls>
+            <source src="Videos/Burj Khalifa 2.mp4" type="video/mp4">
+            Tu navegador no admite videos.
+        </video>
+    </div>
+
+    <!-- VIDEO 3 -->
+    <div class="video">
+        <video controls>
+            <source src="Videos/Burj Khalifa 3.mp4" type="video/mp4">
+            Tu navegador no admite videos.
+        </video>
+    </div>
+
 </div>
 </body>
 </html>
